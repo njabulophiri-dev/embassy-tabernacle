@@ -206,7 +206,7 @@ export default function Layout({ children }: LayoutProps) {
                 const content = (
                   <div
                     dangerouslySetInnerHTML={{ __html: Icon.svg }}
-                    className="h-5 w-5"
+                    className="h-5 w-5 [&_path]:fill-white"
                   />
                 );
 
