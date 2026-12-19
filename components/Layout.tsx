@@ -1,6 +1,7 @@
 import Link from "next/link";
 import Image from "next/image";
 import { useEffect, useState } from "react";
+import { useRouter } from "next/router";
 import { siFacebook, siInstagram, siTiktok, siYoutube } from "simple-icons";
 
 import { Mail, Menu, Phone, X } from "lucide-react";
@@ -41,8 +42,11 @@ type LayoutProps = {
 };
 
 export default function Layout({ children }: LayoutProps) {
+  const router = useRouter();
   const [isScrolled, setIsScrolled] = useState(false);
   const [isMenuOpen, setIsMenuOpen] = useState(false);
+  const isHome = router.pathname === "/";
+  const isTransparentHeader = isHome && !isScrolled;
 
   const contactEmail = "embassy.tabernacle@gmail.com";
   const contactEmailHref = `mailto:${contactEmail}?subject=Hello%20Embassy%20Tabernacle`;
@@ -63,8 +67,10 @@ export default function Layout({ children }: LayoutProps) {
   return (
     <div className="min-h-screen bg-white">
       <header
-        className={`fixed inset-x-0 top-0 z-50 border-b border-white/10 bg-royal-950/95 text-white backdrop-blur transition-all duration-300 ${
-          isScrolled ? "shadow-xl" : "shadow-none"
+        className={`fixed inset-x-0 top-0 z-50 text-white transition-all duration-300 ${
+          isTransparentHeader
+            ? "border-b border-transparent bg-transparent shadow-none"
+            : `border-b border-white/10 bg-royal-950/95 shadow-xl backdrop-blur`
         }`}
       >
         <nav
@@ -73,22 +79,17 @@ export default function Layout({ children }: LayoutProps) {
           }`}
           aria-label="Main navigation"
         >
-          <Link href="/" className="flex min-w-0 items-center gap-3">
-            <span className="relative h-11 w-11 shrink-0 overflow-hidden rounded-full bg-white/5">
-              <Image
-                src="/images/logo.jpg"
-                alt="Embassy Tabernacle Logo"
-                fill
-                sizes="44px"
-                className="object-cover"
-              />
-            </span>
-            <span className="truncate font-serif text-lg font-bold tracking-normal sm:text-xl">
-              Embassy Tabernacle
-            </span>
+          <Link href="/" className="flex min-w-0 items-center">
+            <Image
+              src="/images/logo-transparent.png"
+              alt="Embassy Tabernacle"
+              width={64}
+              height={64}
+              className="h-14 w-14 shrink-0 object-contain sm:h-16 sm:w-16"
+            />
           </Link>
 
-          <div className="hidden items-center gap-8 lg:flex">
+          <div className="hidden items-center gap-8 xl:flex">
             {navLinks.map((link) => (
               <Link
                 key={link.label}
@@ -100,7 +101,7 @@ export default function Layout({ children }: LayoutProps) {
             ))}
           </div>
 
-          <div className="hidden items-center gap-4 lg:flex">
+          <div className="hidden items-center gap-4 xl:flex">
             <Link
               href="/contact"
               className="rounded-full bg-embassyGold px-6 py-3 text-sm font-bold text-white shadow-lg shadow-black/20 transition hover:bg-brightGold hover:text-royal-950"
@@ -111,23 +112,24 @@ export default function Layout({ children }: LayoutProps) {
 
           <button
             type="button"
-            className="grid h-11 w-11 place-items-center rounded-full border border-white/20 text-white transition hover:border-brightGold hover:text-brightGold lg:hidden"
+            className="flex items-center gap-3 text-white transition hover:text-brightGold xl:hidden"
             aria-label="Toggle navigation menu"
             aria-controls="mobile-navigation"
             aria-expanded={isMenuOpen}
             onClick={() => setIsMenuOpen((open) => !open)}
           >
+            <span className="text-xl font-medium">Menu</span>
             {isMenuOpen ? (
-              <X className="h-6 w-6" />
+              <X className="h-8 w-8" />
             ) : (
-              <Menu className="h-6 w-6" />
+              <Menu className="h-8 w-8" />
             )}
           </button>
         </nav>
 
         <div
           id="mobile-navigation"
-          className={`overflow-hidden border-t border-white/10 bg-royal-950 transition-all duration-300 lg:hidden ${
+          className={`overflow-hidden border-t border-white/10 bg-royal-950 transition-all duration-300 xl:hidden ${
             isMenuOpen ? "max-h-96" : "max-h-0"
           }`}
         >
@@ -153,7 +155,7 @@ export default function Layout({ children }: LayoutProps) {
         </div>
       </header>
 
-      <div className="pt-20">{children}</div>
+      <div className={isHome ? "" : "pt-20"}>{children}</div>
 
       <footer className="bg-royal-950 text-white">
         <div className="mx-auto grid max-w-7xl gap-10 px-4 py-14 sm:px-6 md:grid-cols-4 lg:px-8">
@@ -161,7 +163,7 @@ export default function Layout({ children }: LayoutProps) {
             <Link href="/" className="flex items-center gap-3">
               <span className="relative h-11 w-11 shrink-0 overflow-hidden rounded-full bg-white/5">
                 <Image
-                  src="/images/logo.jpg"
+                  src="/images/logo-transparent.png"
                   alt="Embassy Tabernacle Logo"
                   fill
                   sizes="44px"
@@ -206,7 +208,7 @@ export default function Layout({ children }: LayoutProps) {
                 const content = (
                   <div
                     dangerouslySetInnerHTML={{ __html: Icon.svg }}
-                    className="h-5 w-5"
+                    className="h-5 w-5 [&_path]:fill-white"
                   />
                 );
 
