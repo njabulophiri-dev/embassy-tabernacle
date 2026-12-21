@@ -158,9 +158,6 @@ export default function AboutUs() {
                 <p className="mt-1 text-sm font-bold uppercase tracking-[0.14em] text-embassyGold">
                   {leader.role}
                 </p>
-                <p className="mt-4 text-sm leading-6 text-gray-500">
-                  {leader.bio}
-                </p>
               </article>
             ))}
           </div>
