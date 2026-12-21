@@ -48,7 +48,7 @@ export default function Contact() {
           <div className="rounded-3xl border border-slate-200 bg-royal-950/95 p-10 text-white shadow-2xl shadow-black/10 sm:p-12">
             <div className="mb-8">
               <p className="text-sm font-semibold uppercase tracking-[0.3em] text-brightGold">
-                Plan Your Visit
+                Plan Your Sunday Visit
               </p>
               <h1 className="mt-4 text-4xl font-bold tracking-tight sm:text-5xl">
                 Let us help you.

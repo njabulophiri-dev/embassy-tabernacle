@@ -4,7 +4,7 @@ import { useRouter } from "next/router";
 
 import Layout from "../components/Layout";
 
-const presetAmounts = [25, 50, 100, 250, 500];
+const presetAmounts = [50, 100, 250, 500, 1000];
 
 const frequencyOptions = [
   { label: "One-time", value: "one_time" },
@@ -41,7 +41,7 @@ const formatCurrency = (value: number) =>
 export default function Giving() {
   const router = useRouter();
 
-  const [amount, setAmount] = useState(100);
+  const [amount, setAmount] = useState(50);
   const [frequency, setFrequency] = useState<Frequency>("one_time");
 
   const [email, setEmail] = useState("");
@@ -571,10 +571,6 @@ export default function Giving() {
                         className="mt-3 w-full rounded-2xl border border-white/10 bg-royal-950/80 px-4 py-3 text-white outline-none transition focus:border-brightGold"
                       />
                     </label>
-
-                    <p className="text-xs text-white/40">
-                      Minimum {formatCurrency(MIN_AMOUNT)}.
-                    </p>
                   </div>
 
                   {/* FREQUENCY */}

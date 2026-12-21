@@ -106,23 +106,23 @@ export default function Layout({ children }: LayoutProps) {
               href="/contact"
               className="rounded-full bg-embassyGold px-6 py-3 text-sm font-bold text-white shadow-lg shadow-black/20 transition hover:bg-brightGold hover:text-royal-950"
             >
-              Plan Your Visit
+              Plan Your Sunday Visit
             </Link>
           </div>
 
           <button
             type="button"
-            className="flex items-center gap-3 text-white transition hover:text-brightGold xl:hidden"
+            className="flex items-center gap-1.5 py-2 text-white transition hover:text-brightGold sm:gap-2 xl:hidden"
             aria-label="Toggle navigation menu"
             aria-controls="mobile-navigation"
             aria-expanded={isMenuOpen}
             onClick={() => setIsMenuOpen((open) => !open)}
           >
-            <span className="text-xl font-medium">Menu</span>
+            <span className="text-[10px] font-medium">Menu</span>
             {isMenuOpen ? (
-              <X className="h-8 w-8" />
+              <X className="h-3 w-3" />
             ) : (
-              <Menu className="h-8 w-8" />
+              <Menu className="h-3 w-3" />
             )}
           </button>
         </nav>
@@ -149,7 +149,7 @@ export default function Layout({ children }: LayoutProps) {
               onClick={() => setIsMenuOpen(false)}
               className="mt-2 rounded-full bg-embassyGold px-5 py-3 text-center text-sm font-bold text-white transition hover:bg-brightGold hover:text-royal-950"
             >
-              Plan Your Visit
+              Plan Your Sunday Visit
             </Link>
           </div>
         </div>
@@ -160,19 +160,15 @@ export default function Layout({ children }: LayoutProps) {
       <footer className="bg-royal-950 text-white">
         <div className="mx-auto grid max-w-7xl gap-10 px-4 py-14 sm:px-6 md:grid-cols-4 lg:px-8">
           <div>
-            <Link href="/" className="flex items-center gap-3">
-              <span className="relative h-11 w-11 shrink-0 overflow-hidden rounded-full bg-white/5">
-                <Image
-                  src="/images/logo-transparent.png"
-                  alt="Embassy Tabernacle Logo"
-                  fill
-                  sizes="44px"
-                  className="object-cover"
-                />
-              </span>
-              <span className="font-serif text-xl font-bold">
-                Embassy Tabernacle
-              </span>
+            <Link href="/" className="inline-flex w-fit">
+              <Image
+                src="/images/footer-logo.png"
+                alt="Embassy Tabernacle"
+                width={528}
+                height={168}
+                sizes="192px"
+                className="h-auto w-48 max-w-full object-contain"
+              />
             </Link>
             <p className="mt-4 font-semibold text-brightGold">
               Raising Ambassadors rooted in Christ

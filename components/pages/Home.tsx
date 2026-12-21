@@ -71,7 +71,7 @@ export default function Home() {
 
   return (
     <Layout>
-      <section className="home-hero relative isolate aspect-[4/5] min-h-[600px] w-full overflow-hidden sm:aspect-[16/9] sm:min-h-0 lg:aspect-[21/9]">
+      <section className="home-hero relative isolate aspect-[4/5] min-h-[100svh] w-full overflow-hidden sm:aspect-[16/9] sm:min-h-0 lg:aspect-[21/9]">
         <div
           className="home-image-track absolute inset-0 z-10 flex"
           style={{
@@ -104,15 +104,41 @@ export default function Home() {
         </div>
         <div className="absolute inset-0 z-20 bg-gradient-to-r from-black/60 via-black/25 to-black/10" />
 
-        {images.length > 1 && (
-          <div className="absolute bottom-6 right-4 z-40 flex items-center gap-2 sm:bottom-8 sm:right-8">
+        <div className="relative z-30 mx-auto flex h-full max-w-7xl flex-col justify-start px-4 py-24 sm:justify-center sm:px-6 lg:px-8">
+          <div className="max-w-3xl">
+            <p className="mb-4 inline-flex whitespace-nowrap rounded-full border border-brightGold/50 bg-white/10 px-4 py-2 text-xs font-bold uppercase tracking-[0.12em] text-brightGold backdrop-blur sm:mb-5 sm:text-sm sm:tracking-[0.18em]">
+              Sunday worship at 09:00 AM
+            </p>
+            <h1 className="font-serif text-4xl font-bold leading-[1.1] tracking-normal text-white sm:text-6xl sm:leading-tight lg:text-7xl">
+              Welcome to Embassy Tabernacle
+            </h1>
+            <p className="mt-5 max-w-2xl text-lg font-medium leading-7 text-white/90 sm:mt-6 sm:text-2xl sm:leading-8">
+              Raising Ambassadors rooted in{" "}
+              <span className="font-bold text-brightGold">Christ</span>
+            </p>
+            <div className="mt-6 flex flex-col gap-3 sm:mt-9 sm:flex-row sm:gap-4">
+              <Link
+                href="/contact"
+                className="rounded-full bg-embassyGold px-8 py-3 text-center text-base font-bold text-white shadow-xl shadow-black/20 transition hover:-translate-y-1 hover:bg-brightGold hover:text-royal-950 sm:py-4"
+              >
+                Plan Your Sunday Visit
+              </Link>
+              <Link
+                href="/sermons"
+                className="rounded-full border-2 border-white px-8 py-3 text-center text-base font-bold text-white transition hover:-translate-y-1 hover:bg-white hover:text-royal-950 sm:py-4"
+              >
+                Watch a Sermon
+              </Link>
+            </div>
+          </div>
+          {images.length > 1 && (
             <button
               type="button"
               onClick={() => setIsPaused(!shouldPauseAnimation)}
               aria-label={
                 shouldPauseAnimation ? "Play slideshow" : "Pause slideshow"
               }
-              className="grid h-10 w-10 place-items-center rounded-full border border-white/50 bg-black/30 text-white backdrop-blur transition hover:bg-white hover:text-royal-950 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brightGold"
+              className="relative mt-3 grid h-10 w-10 shrink-0 place-items-center self-end rounded-full border border-white/50 bg-black/30 text-white backdrop-blur transition hover:bg-white hover:text-royal-950 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brightGold sm:absolute sm:bottom-8 sm:right-8 sm:mt-0"
             >
               {shouldPauseAnimation ? (
                 <Play aria-hidden="true" className="h-4 w-4" />
@@ -120,36 +146,7 @@ export default function Home() {
                 <Pause aria-hidden="true" className="h-4 w-4" />
               )}
             </button>
-          </div>
-        )}
-
-        <div className="relative z-30 mx-auto flex h-full max-w-7xl flex-col justify-center px-4 py-24 sm:px-6 lg:px-8">
-          <div className="max-w-3xl">
-            <p className="mb-5 mt-14 inline-flex rounded-full border border-brightGold/50 bg-white/10 px-4 py-2 text-sm font-bold uppercase tracking-[0.18em] text-brightGold backdrop-blur sm:mt-0">
-              Sunday worship at 09:00 AM
-            </p>
-            <h1 className="font-serif text-5xl font-bold leading-tight tracking-normal text-white sm:text-6xl lg:text-7xl">
-              Welcome to Embassy Tabernacle
-            </h1>
-            <p className="mt-6 max-w-2xl text-xl font-medium leading-8 text-white/90 sm:text-2xl">
-              Raising Ambassadors rooted in{" "}
-              <span className="font-bold text-brightGold">Christ</span>
-            </p>
-            <div className="mt-9 flex flex-col gap-4 sm:flex-row">
-              <Link
-                href="/contact"
-                className="rounded-full bg-embassyGold px-8 py-4 text-center text-base font-bold text-white shadow-xl shadow-black/20 transition hover:-translate-y-1 hover:bg-brightGold hover:text-royal-950"
-              >
-                Plan Your Visit
-              </Link>
-              <Link
-                href="/sermons"
-                className="rounded-full border-2 border-white px-8 py-4 text-center text-base font-bold text-white transition hover:-translate-y-1 hover:bg-white hover:text-royal-950"
-              >
-                Watch a Sermon
-              </Link>
-            </div>
-          </div>
+          )}
         </div>
       </section>
 
