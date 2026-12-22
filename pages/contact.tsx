@@ -29,7 +29,7 @@ export default function Contact() {
       }
 
       setStatus("success");
-      setFeedback("Thanks! Your visit request has been sent.");
+      setFeedback("Thanks! Your message has been sent.");
       setName("");
       setEmail("");
       setMessage("");
@@ -61,44 +61,17 @@ export default function Contact() {
 
             <div className="grid gap-8 lg:grid-cols-[1.2fr_0.8fr]">
               <section className="space-y-6 rounded-3xl bg-white/5 p-8">
-                <h2 className="text-2xl font-semibold text-white">
-                  Contact Options
-                </h2>
-                <div className="space-y-3 text-white/80">
-                  <p>
-                    <strong>Email:</strong>{" "}
-                    <a
-                      href="mailto:njabulophiri55@gmail.com"
-                      className="text-brightGold transition hover:text-white"
-                    >
-                      embassy.tabernacle@gmail.com
-                    </a>
-                  </p>
-                  <p>
-                    <strong>Phone:</strong>{" "}
-                    <a
-                      href="tel:+27606026095"
-                      className="text-brightGold transition hover:text-white"
-                    >
-                      +27 (60) 602 6095
-                    </a>
-                  </p>
-                  <p>
-                    <strong>Address:</strong> Pitsani Rd, Kelland, Johannesburg,
-                    2194
-                  </p>
-                </div>
-
                 <form
                   onSubmit={handleSubmit}
                   className="space-y-4 rounded-3xl bg-white/10 p-6"
                 >
                   <p className="text-sm uppercase tracking-[0.25em] text-brightGold">
-                    Need help with service times?
+                    Would you like us to pray with you instead?
                   </p>
                   <p className="text-white/80">
-                    If you'd like help choosing the best service or tour time,
-                    send us a message and we'll follow up right away.
+                    If you'd like help choosing the best service, have a prayer
+                    request or need counseling, send us a message and we'll
+                    follow up right away.
                   </p>
                   <div className="space-y-3">
                     <input
@@ -157,11 +130,38 @@ export default function Contact() {
                     . We don't share your details with third parties.
                   </p>
                 </form>
+                <h2 className="text-2xl font-semibold text-white">
+                  More Contact Options
+                </h2>
+                <div className="space-y-3 text-white/80">
+                  <p>
+                    <strong>Email:</strong>{" "}
+                    <a
+                      href="mailto:njabulophiri55@gmail.com"
+                      className="text-brightGold transition hover:text-white"
+                    >
+                      embassy.tabernacle@gmail.com
+                    </a>
+                  </p>
+                  <p>
+                    <strong>Phone:</strong>{" "}
+                    <a
+                      href="tel:+27606026095"
+                      className="text-brightGold transition hover:text-white"
+                    >
+                      +27 (60) 602 6095
+                    </a>
+                  </p>
+                  <p>
+                    <strong>Address:</strong> Pitsani Rd, Kelland, Johannesburg,
+                    2194
+                  </p>
+                </div>
               </section>
 
               <section className="space-y-6 rounded-3xl bg-white/5 p-8">
                 <h2 className="text-2xl font-semibold text-white">
-                  Quick booking details
+                  Come as you are!
                 </h2>
                 <div className="space-y-4 text-white/80">
                   <div>
