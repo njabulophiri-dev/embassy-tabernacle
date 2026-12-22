@@ -244,12 +244,17 @@ export default function Layout({ children }: LayoutProps) {
                 <Mail className="h-4 w-4" />
                 {contactEmail}
               </a>
+            </div>
+            <div className="mt-5">
+              <h2 className="font-serif text-xl font-bold">
+                Prayer / Counseling
+              </h2>
               <a
                 href="tel:+27606026095"
                 onClick={() => {
                   window.location.href = "tel:+27606026095";
                 }}
-                className="inline-flex items-center gap-2 text-sm text-white/70 transition hover:text-brightGold"
+                className="mt-4 inline-flex items-center gap-2 text-sm text-white/70 transition hover:text-brightGold"
               >
                 <Phone className="h-4 w-4" />
                 +27 (60) 602 6095
