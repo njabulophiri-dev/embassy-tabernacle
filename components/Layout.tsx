@@ -9,7 +9,7 @@ import { Mail, Menu, Phone, X } from "lucide-react";
 const navLinks = [
   { label: "Home", href: "/" },
   { label: "About Us", href: "/about" },
-  { label: "Embassy Kids", href: "/embassy-kids" },
+  { logo: "/images/embassy-kids/logo-nav.png", href: "/embassy-kids" },
   { label: "Giving", href: "/giving" },
   { label: "Events", href: "/events" },
   { label: "Sermons", href: "/sermons" },
@@ -76,28 +76,39 @@ export default function Layout({ children }: LayoutProps) {
       >
         <nav
           className={`mx-auto flex max-w-7xl items-center justify-between px-4 transition-all duration-300 sm:px-6 lg:px-8 ${
-            isScrolled ? "h-16" : "h-20"
+            isScrolled ? "h-20" : "h-24"
           }`}
           aria-label="Main navigation"
         >
           <Link href="/" className="flex min-w-0 items-center">
             <Image
-              src="/images/logo-transparent.png"
+              src="/images/footer-logo.png"
               alt="Embassy Tabernacle"
-              width={64}
-              height={64}
-              className="h-14 w-14 shrink-0 object-contain sm:h-16 sm:w-16"
+              width={528}
+              height={168}
+              sizes="(min-width: 640px) 192px, 160px"
+              className="h-auto w-36 max-w-[55vw] shrink-0 object-contain sm:w-44"
             />
           </Link>
 
           <div className="hidden items-center gap-8 xl:flex">
             {navLinks.map((link) => (
               <Link
-                key={link.label}
+                key={link.href}
                 href={link.href}
-                className="text-sm font-semibold text-white/85 transition hover:text-brightGold"
+                className="inline-flex items-center text-sm font-semibold text-white/85 transition hover:text-brightGold"
               >
-                {link.label}
+                {link.logo ? (
+                  <Image
+                    src={link.logo}
+                    alt="Embassy Kids"
+                    width={1792}
+                    height={353}
+                    className="h-5 w-auto max-w-40 object-contain"
+                  />
+                ) : (
+                  link.label
+                )}
               </Link>
             ))}
           </div>
@@ -113,17 +124,18 @@ export default function Layout({ children }: LayoutProps) {
 
           <button
             type="button"
-            className="flex items-center gap-1.5 py-2 text-white transition hover:text-brightGold sm:gap-2 xl:hidden"
+            className="flex items-center gap-2 py-3 px-2
+            text-white transition hover:text-brightGold xl:hidden"
             aria-label="Toggle navigation menu"
             aria-controls="mobile-navigation"
             aria-expanded={isMenuOpen}
             onClick={() => setIsMenuOpen((open) => !open)}
           >
-            <span className="text-[10px] font-medium">Menu</span>
+            <span className="text-base font-semibold">Menu</span>
             {isMenuOpen ? (
-              <X className="h-3 w-3" />
+              <X className="h-6 w-6" />
             ) : (
-              <Menu className="h-3 w-3" />
+              <Menu className="h-6 w-6" />
             )}
           </button>
         </nav>
@@ -137,12 +149,22 @@ export default function Layout({ children }: LayoutProps) {
           <div className="mx-auto flex max-w-7xl flex-col gap-2 px-4 py-4 sm:px-6">
             {navLinks.map((link) => (
               <Link
-                key={link.label}
+                key={link.href}
                 href={link.href}
                 onClick={() => setIsMenuOpen(false)}
-                className="rounded-xl px-3 py-3 text-sm font-semibold text-white/90 transition hover:bg-white/10 hover:text-brightGold"
+                className="flex items-center rounded-xl px-3 py-3 text-sm font-semibold text-white/90 transition hover:bg-white/10 hover:text-brightGold"
               >
-                {link.label}
+                {link.logo ? (
+                  <Image
+                    src={link.logo}
+                    alt="Embassy Kids"
+                    width={1792}
+                    height={353}
+                    className="h-5 w-auto max-w-40 object-contain"
+                  />
+                ) : (
+                  link.label
+                )}
               </Link>
             ))}
             <Link
@@ -184,13 +206,24 @@ export default function Layout({ children }: LayoutProps) {
           <div>
             <h2 className="font-serif text-xl font-bold">Quick Links</h2>
             <div className="mt-4 flex flex-col items-start gap-3">
-              {navLinks.map(({ label, href }) => (
+              {navLinks.map((link) => (
                 <Link
-                  key={label}
-                  href={href}
-                  className="text-sm text-white/70 transition hover:text-brightGold"
+                  key={link.href}
+                  href={link.href}
+                  className="flex items-center text-sm text-white/70 transition hover:text-brightGold"
                 >
-                  {label}
+                  {link.logo ? (
+                    <Image
+                      src="/images/embassy-kids/logo-footer-balanced.png"
+                      alt="Embassy Kids"
+                      width={1713}
+                      height={274}
+                      sizes="96px"
+                      className="h-auto w-24 object-contain"
+                    />
+                  ) : (
+                    link.label
+                  )}
                 </Link>
               ))}
             </div>

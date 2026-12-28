@@ -1,10 +1,6 @@
 import { useEffect, useState } from "react";
 import Link from "next/link";
-import {
-  ArrowRight,
-  Pause,
-  Play,
-} from "lucide-react";
+import { ArrowRight, Pause, Play } from "lucide-react";
 import Layout from "../Layout";
 
 const landscapeImages = [
@@ -139,24 +135,30 @@ export default function Home() {
             <p className="mt-4 text-base leading-7 text-white/75 sm:text-lg">
               At Embassy Tabernacle, you’ll find a warm church family rooted in
               God’s Word and centered on Christ. Worship with us on Sundays,
-              connect through weekly online prayer and Bible study, or bring
-              your children to Embassy Kids. Come as you are—we’d love to
-              welcome you.
+              connect through weekly online prayer and Bible study or bring your
+              children to grow in faith. Come as you are! We’d love to welcome
+              you.
             </p>
           </div>
 
           <div className="mx-auto mt-14 grid max-w-6xl gap-12 sm:grid-cols-2 lg:grid-cols-3">
-            <article className="mx-auto w-full max-w-sm">
+            <article className="mx-auto flex w-full max-w-sm flex-col">
               <div className="aspect-[4/3] overflow-hidden rounded-xl bg-white">
                 <img
                   src="/images/embassy-kids-coordinator.jpeg"
-                  alt="Embassy Kids coordinator with two children"
+                  alt=""
                   className="h-full w-full object-cover"
                   loading="lazy"
                 />
               </div>
-              <div className="relative z-10 mx-auto -mt-2 flex min-h-[180px] w-[86%] flex-col rounded-xl bg-white p-4 text-center shadow-xl">
-                <h3 className="font-bold text-royal-950">Embassy Kids</h3>
+              <div className="relative z-10 mx-auto -mt-2 flex min-h-[180px] flex-1 w-[86%] flex-col rounded-xl bg-white p-4 text-center shadow-xl">
+                <div className="flex h-10 items-center justify-center">
+                  <img
+                    src="/images/embassy-kids/logo.png"
+                    alt="Embassy Kids"
+                    className="h-5 w-auto max-w-[220px] object-contain"
+                  />
+                </div>
                 <p className="mt-1 text-sm leading-5 text-slate-600">
                   Christ-centered, Bible-based fun. Peace of mind for families.
                 </p>
@@ -164,13 +166,13 @@ export default function Home() {
                   href="/embassy-kids"
                   className="mt-3 inline-flex items-center justify-center gap-1 text-sm font-bold text-royal-950 hover:text-embassyGold"
                 >
-                  Explore Embassy Kids
+                  Explore
                   <ArrowRight aria-hidden="true" className="h-4 w-4" />
                 </Link>
               </div>
             </article>
 
-            <article className="mx-auto w-full max-w-sm">
+            <article className="mx-auto flex w-full max-w-sm flex-col">
               <div className="aspect-[4/3] overflow-hidden rounded-xl bg-white">
                 <img
                   src="/images/weekly-online-gathering.png"
@@ -179,8 +181,8 @@ export default function Home() {
                   loading="lazy"
                 />
               </div>
-              <div className="relative z-10 mx-auto -mt-2 flex min-h-[180px] w-[86%] flex-col rounded-xl bg-white p-4 text-center shadow-xl">
-                <h3 className="font-bold text-royal-950">
+              <div className="relative z-10 mx-auto -mt-2 flex min-h-[180px] flex-1 w-[86%] flex-col rounded-xl bg-white p-4 text-center shadow-xl">
+                <h3 className="flex h-10 items-center justify-center font-bold text-royal-950">
                   Join us online
                 </h3>
                 <p className="mt-1 text-sm font-semibold text-royal-950">
@@ -199,7 +201,7 @@ export default function Home() {
               </div>
             </article>
 
-            <article className="mx-auto w-full max-w-sm sm:col-span-2 lg:col-span-1">
+            <article className="mx-auto flex w-full max-w-sm flex-col sm:col-span-2 lg:col-span-1">
               <div className="aspect-[4/3] overflow-hidden rounded-xl bg-gradient-to-r from-neutral-900 to-neutral-700">
                 <img
                   src="/images/iamadisciple-logo.jpg"
@@ -208,10 +210,14 @@ export default function Home() {
                   loading="lazy"
                 />
               </div>
-              <div className="relative z-10 mx-auto -mt-2 flex min-h-[180px] w-[86%] flex-col rounded-xl bg-white p-4 text-center shadow-xl">
-                <h3 className="font-bold text-royal-950">IAmADisciple</h3>
+              <div className="relative z-10 mx-auto -mt-2 flex min-h-[180px] flex-1 w-[86%] flex-col rounded-xl bg-white p-4 text-center shadow-xl">
+                <h3 className="flex h-10 items-center justify-center font-bold text-royal-950">
+                  IAmADisciple
+                </h3>
                 <p className="mt-1 text-sm leading-5 text-slate-600">
-                  Grow in Christ · Cohort 3 · 1 April – 30 August
+                  Want to Grow in Christ? · Cohort 3 ·{" "}
+                  <span className="whitespace-nowrap">1 April</span> – 30
+                  August
                 </p>
                 <a
                   href={discipleRegistrationRequestHref}
@@ -222,7 +228,7 @@ export default function Home() {
                 </a>
                 <details className="mt-3 text-left">
                   <summary className="cursor-pointer text-center text-xs font-semibold text-slate-600">
-                    Cohort FAQs
+                    Cohort FAQs Answered
                   </summary>
                   <p className="mt-2 text-xs leading-5 text-slate-600">
                     Open to non-members. 70% online; 30% compulsory

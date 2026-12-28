@@ -50,7 +50,7 @@ export default function EmbassyKids() {
         <section className="relative isolate flex min-h-[68svh] items-end overflow-hidden bg-royal-950 sm:min-h-[620px] sm:items-center">
           <img
             src="/images/embassy-kids-coordinator.jpeg"
-            alt="Embassy Kids coordinator with two children"
+            alt=""
             className="absolute inset-0 h-full w-full object-cover object-center"
           />
           <div
@@ -62,11 +62,15 @@ export default function EmbassyKids() {
               <p className="text-sm font-bold uppercase tracking-[0.18em] text-brightGold">
                 A place for little ambassadors
               </p>
-              <h1 className="mt-3 font-serif text-5xl font-bold text-white sm:text-6xl lg:text-7xl">
-                Embassy Kids
+              <h1 className="mt-3">
+                <img
+                  src="/images/embassy-kids/logo-nav.png"
+                  alt="Embassy Kids"
+                  className="h-auto w-[280px] max-w-full object-contain sm:w-[360px]"
+                />
               </h1>
               <p className="mt-5 max-w-xl text-lg leading-8 text-white/90 sm:text-xl">
-                Big faith, joyful hearts, and a place to belong.
+                Big faith, joyful hearts and a place to belong.
               </p>
               <Link
                 href="/contact"
@@ -89,9 +93,9 @@ export default function EmbassyKids() {
                 A joyful church home for your children
               </h2>
               <p className="mt-5 text-lg leading-8 text-slate-600">
-                At Embassy Kids, children enjoy a fun, Bible-based and
-                Christ-centered experience. As they learn about Jesus and grow
-                in faith, you can worship with peace of mind.
+                Children enjoy a fun, Bible-based and Christ-centered
+                experience. As they learn about Jesus and grow in faith, you can
+                worship with peace of mind.
               </p>
             </div>
 
@@ -107,9 +111,7 @@ export default function EmbassyKids() {
                   <h3 className="mt-4 font-serif text-xl font-bold text-royal-950">
                     {title}
                   </h3>
-                  <p className="mt-2 leading-6 text-slate-600">
-                    {description}
-                  </p>
+                  <p className="mt-2 leading-6 text-slate-600">{description}</p>
                 </li>
               ))}
             </ul>
@@ -120,7 +122,7 @@ export default function EmbassyKids() {
           <div className="mx-auto max-w-7xl">
             <div className="mx-auto max-w-2xl text-center">
               <p className="text-sm font-bold uppercase tracking-[0.18em] text-embassyGold">
-                Life at Embassy Kids
+                Life with us
               </p>
               <h2 className="mt-3 font-serif text-3xl font-bold text-royal-950 sm:text-4xl">
                 Faith, family and joyful moments
