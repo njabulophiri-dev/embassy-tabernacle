@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 import Link from "next/link";
 import { ArrowRight, Pause, Play } from "lucide-react";
+import { siGooglemeet } from "simple-icons";
 import Layout from "../Layout";
 
 const landscapeImages = [
@@ -23,10 +24,8 @@ const portraitImages = [
   "https://res.cloudinary.com/dae3qtnqt/image/upload/v1791920122/hero1.png",
 ];
 
-const prayerMeetRequestHref =
-  "mailto:embassy.tabernacle@gmail.com?subject=Wednesday%20online%20prayer%20and%20Bible%20study&body=Please%20send%20me%20the%20Google%20Meet%20link%20for%20the%20Wednesday%20online%20prayer%20and%20Bible%20study.";
-const discipleRegistrationRequestHref =
-  "mailto:embassy.tabernacle@gmail.com?subject=IAmADisciple%20Cohort%203%20registration&body=Please%20send%20me%20the%20registration%20link%20and%20more%20information%20about%20IAmADisciple%20Cohort%203.";
+const prayerMeetHref = "https://meet.google.com/xya-cadd-eje";
+const discipleRegistrationHref = "https://forms.gle/o69bm8JajfBqnJED8";
 
 export default function Home() {
   const [isMobile, setIsMobile] = useState(false);
@@ -91,7 +90,7 @@ export default function Home() {
         </div>
         <div className="absolute inset-0 z-20 bg-gradient-to-r from-black/60 via-black/25 to-black/10" />
 
-        <div className="relative z-30 mx-auto flex h-full max-w-7xl flex-col justify-start px-4 py-24 sm:justify-center sm:px-6 lg:px-8">
+        <div className="relative z-30 mx-auto flex h-full max-w-7xl flex-col justify-start px-4 pt-32 pb-24 sm:justify-center sm:px-6 sm:py-24 lg:px-8">
           <div className="max-w-3xl">
             <p className="mb-4 inline-flex whitespace-nowrap rounded-full border border-brightGold/50 bg-white/10 px-4 py-2 text-xs font-bold uppercase tracking-[0.12em] text-brightGold backdrop-blur sm:mb-5 sm:text-sm sm:tracking-[0.18em]">
               Sunday worship at 09:00 AM
@@ -192,10 +191,19 @@ export default function Home() {
                   Wednesdays · 5:00 AM &amp; 7:00 PM · Same link weekly
                 </p>
                 <a
-                  href={prayerMeetRequestHref}
+                  href={prayerMeetHref}
+                  target="_blank"
+                  rel="noopener noreferrer"
                   className="mt-3 inline-flex items-center justify-center gap-1 text-sm font-bold text-royal-950 hover:text-embassyGold"
                 >
-                  Request Meet link
+                  <svg
+                    aria-hidden="true"
+                    viewBox="0 0 24 24"
+                    className="h-4 w-4 shrink-0 fill-[#00897B]"
+                  >
+                    <path d={siGooglemeet.path} />
+                  </svg>
+                  Google Meet link
                   <ArrowRight aria-hidden="true" className="h-4 w-4" />
                 </a>
               </div>
@@ -216,14 +224,15 @@ export default function Home() {
                 </h3>
                 <p className="mt-1 text-sm leading-5 text-slate-600">
                   Want to Grow in Christ? · Cohort 3 ·{" "}
-                  <span className="whitespace-nowrap">1 April</span> – 30
-                  August
+                  <span className="whitespace-nowrap">1 April</span> – 30 August
                 </p>
                 <a
-                  href={discipleRegistrationRequestHref}
+                  href={discipleRegistrationHref}
+                  target="_blank"
+                  rel="noopener noreferrer"
                   className="mt-3 inline-flex items-center justify-center gap-1 text-sm font-bold text-royal-950 hover:text-embassyGold"
                 >
-                  Request registration link
+                  Registration link
                   <ArrowRight aria-hidden="true" className="h-4 w-4" />
                 </a>
                 <details className="mt-3 text-left">

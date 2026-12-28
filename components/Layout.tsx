@@ -133,9 +133,9 @@ export default function Layout({ children }: LayoutProps) {
           >
             <span className="text-base font-semibold">Menu</span>
             {isMenuOpen ? (
-              <X className="h-6 w-6" />
+              <X className="h-4 w-4" />
             ) : (
-              <Menu className="h-6 w-6" />
+              <Menu className="h-4 w-4" />
             )}
           </button>
         </nav>
