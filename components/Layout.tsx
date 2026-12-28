@@ -131,11 +131,11 @@ export default function Layout({ children }: LayoutProps) {
             aria-expanded={isMenuOpen}
             onClick={() => setIsMenuOpen((open) => !open)}
           >
-            <span className="text-base font-semibold">Menu</span>
+            <span className="text-sm font-semibold">Menu</span>
             {isMenuOpen ? (
-              <X className="h-4 w-4" />
+              <X className="h-6 w-6" />
             ) : (
-              <Menu className="h-4 w-4" />
+              <Menu className="h-6 w-6" />
             )}
           </button>
         </nav>
