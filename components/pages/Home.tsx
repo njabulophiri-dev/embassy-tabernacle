@@ -240,8 +240,8 @@ export default function Home() {
                     Cohort FAQs Answered
                   </summary>
                   <p className="mt-2 text-xs leading-5 text-slate-600">
-                    Open to non-members. 70% online; 30% compulsory
-                    face-to-face.
+                    Open to non-members. 70% online; 30% compulsory face-to-face
+                    sessions.
                   </p>
                 </details>
               </div>
