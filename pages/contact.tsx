@@ -1,4 +1,5 @@
 import { useState } from "react";
+import Link from "next/link";
 import Layout from "../components/Layout";
 
 export default function Contact() {
@@ -173,7 +174,13 @@ export default function Contact() {
                   <div>
                     <p className="font-semibold text-white">What to expect</p>
                     <p>
-                      Warm welcome, family-friendly worship, children’s ministry
+                      Warm welcome, family-friendly worship,{" "}
+                      <Link
+                        href="/embassy-kids"
+                        className="font-semibold text-brightGold underline decoration-brightGold/60 underline-offset-2 transition hover:text-white"
+                      >
+                        children’s ministry
+                      </Link>{" "}
                       and a message rooted in Scripture.
                     </p>
                   </div>

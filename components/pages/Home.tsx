@@ -1,7 +1,11 @@
 import { useEffect, useState } from "react";
 import Link from "next/link";
-import { Pause, Play } from "lucide-react";
-import Layout, { socialLinks } from "../Layout";
+import {
+  ArrowRight,
+  Pause,
+  Play,
+} from "lucide-react";
+import Layout from "../Layout";
 
 const landscapeImages = [
   "https://res.cloudinary.com/dae3qtnqt/image/upload/v1791920738/WhatsApp_Image_2026-10-06_at_11.54.30_2_d6qpyv.jpg",
@@ -23,23 +27,10 @@ const portraitImages = [
   "https://res.cloudinary.com/dae3qtnqt/image/upload/v1791920122/hero1.png",
 ];
 
-/*const stats = [
-  {
-    label: "10+ Years",
-    detail: "Serving families with faith and purpose",
-    Icon: CalendarDays,
-  },
-  {
-    label: "500+ Members",
-    detail: "A growing community of ambassadors",
-    Icon: Users,
-  },
-  {
-    label: "Multiple Campuses",
-    detail: "One church family across communities",
-    Icon: Church,
-  },
-]; */
+const prayerMeetRequestHref =
+  "mailto:embassy.tabernacle@gmail.com?subject=Wednesday%20online%20prayer%20and%20Bible%20study&body=Please%20send%20me%20the%20Google%20Meet%20link%20for%20the%20Wednesday%20online%20prayer%20and%20Bible%20study.";
+const discipleRegistrationRequestHref =
+  "mailto:embassy.tabernacle@gmail.com?subject=IAmADisciple%20Cohort%203%20registration&body=Please%20send%20me%20the%20registration%20link%20and%20more%20information%20about%20IAmADisciple%20Cohort%203.";
 
 export default function Home() {
   const [isMobile, setIsMobile] = useState(false);
@@ -116,20 +107,6 @@ export default function Home() {
               Raising Ambassadors rooted in{" "}
               <span className="font-bold text-brightGold">Christ</span>
             </p>
-            <div className="mt-6 flex flex-col gap-3 sm:mt-9 sm:flex-row sm:gap-4">
-              <Link
-                href="/contact"
-                className="rounded-full bg-embassyGold px-8 py-3 text-center text-base font-bold text-white shadow-xl shadow-black/20 transition hover:-translate-y-1 hover:bg-brightGold hover:text-royal-950 sm:py-4"
-              >
-                Plan Your Sunday Visit
-              </Link>
-              <Link
-                href="/sermons"
-                className="rounded-full border-2 border-white px-8 py-3 text-center text-base font-bold text-white transition hover:-translate-y-1 hover:bg-white hover:text-royal-950 sm:py-4"
-              >
-                Watch a Sermon
-              </Link>
-            </div>
           </div>
           {images.length > 1 && (
             <button
@@ -147,6 +124,129 @@ export default function Home() {
               )}
             </button>
           )}
+        </div>
+      </section>
+
+      <section
+        id="next-steps"
+        className="scroll-mt-20 bg-royal-950 px-4 py-20 sm:px-6 sm:py-24 lg:px-8"
+      >
+        <div className="mx-auto max-w-7xl">
+          <div className="mx-auto max-w-3xl text-center">
+            <h2 className="font-serif text-4xl font-bold text-white sm:text-5xl">
+              Grow with us, wherever you are
+            </h2>
+            <p className="mt-4 text-base leading-7 text-white/75 sm:text-lg">
+              At Embassy Tabernacle, you’ll find a warm church family rooted in
+              God’s Word and centered on Christ. Worship with us on Sundays,
+              connect through weekly online prayer and Bible study, or bring
+              your children to Embassy Kids. Come as you are—we’d love to
+              welcome you.
+            </p>
+          </div>
+
+          <div className="mx-auto mt-14 grid max-w-6xl gap-12 sm:grid-cols-2 lg:grid-cols-3">
+            <article className="mx-auto w-full max-w-sm">
+              <div className="aspect-[4/3] overflow-hidden rounded-xl bg-white">
+                <img
+                  src="/images/embassy-kids-coordinator.jpeg"
+                  alt="Embassy Kids coordinator with two children"
+                  className="h-full w-full object-cover"
+                  loading="lazy"
+                />
+              </div>
+              <div className="relative z-10 mx-auto -mt-2 flex min-h-[180px] w-[86%] flex-col rounded-xl bg-white p-4 text-center shadow-xl">
+                <h3 className="font-bold text-royal-950">Embassy Kids</h3>
+                <p className="mt-1 text-sm leading-5 text-slate-600">
+                  Christ-centered, Bible-based fun. Peace of mind for families.
+                </p>
+                <Link
+                  href="/embassy-kids"
+                  className="mt-3 inline-flex items-center justify-center gap-1 text-sm font-bold text-royal-950 hover:text-embassyGold"
+                >
+                  Explore Embassy Kids
+                  <ArrowRight aria-hidden="true" className="h-4 w-4" />
+                </Link>
+              </div>
+            </article>
+
+            <article className="mx-auto w-full max-w-sm">
+              <div className="aspect-[4/3] overflow-hidden rounded-xl bg-white">
+                <img
+                  src="/images/weekly-online-gathering.png"
+                  alt="Embassy Tabernacle invites you to join live online every Wednesday"
+                  className="h-full w-full object-cover object-center"
+                  loading="lazy"
+                />
+              </div>
+              <div className="relative z-10 mx-auto -mt-2 flex min-h-[180px] w-[86%] flex-col rounded-xl bg-white p-4 text-center shadow-xl">
+                <h3 className="font-bold text-royal-950">
+                  Join us online
+                </h3>
+                <p className="mt-1 text-sm font-semibold text-royal-950">
+                  Weekly prayer &amp; Bible study
+                </p>
+                <p className="mt-1 text-sm leading-5 text-slate-600">
+                  Wednesdays · 5:00 AM &amp; 7:00 PM · Same link weekly
+                </p>
+                <a
+                  href={prayerMeetRequestHref}
+                  className="mt-3 inline-flex items-center justify-center gap-1 text-sm font-bold text-royal-950 hover:text-embassyGold"
+                >
+                  Request Meet link
+                  <ArrowRight aria-hidden="true" className="h-4 w-4" />
+                </a>
+              </div>
+            </article>
+
+            <article className="mx-auto w-full max-w-sm sm:col-span-2 lg:col-span-1">
+              <div className="aspect-[4/3] overflow-hidden rounded-xl bg-gradient-to-r from-neutral-900 to-neutral-700">
+                <img
+                  src="/images/iamadisciple-logo.jpg"
+                  alt="IAmADisciple Program"
+                  className="h-full w-full object-cover object-center"
+                  loading="lazy"
+                />
+              </div>
+              <div className="relative z-10 mx-auto -mt-2 flex min-h-[180px] w-[86%] flex-col rounded-xl bg-white p-4 text-center shadow-xl">
+                <h3 className="font-bold text-royal-950">IAmADisciple</h3>
+                <p className="mt-1 text-sm leading-5 text-slate-600">
+                  Grow in Christ · Cohort 3 · 1 April – 30 August
+                </p>
+                <a
+                  href={discipleRegistrationRequestHref}
+                  className="mt-3 inline-flex items-center justify-center gap-1 text-sm font-bold text-royal-950 hover:text-embassyGold"
+                >
+                  Request registration link
+                  <ArrowRight aria-hidden="true" className="h-4 w-4" />
+                </a>
+                <details className="mt-3 text-left">
+                  <summary className="cursor-pointer text-center text-xs font-semibold text-slate-600">
+                    Cohort FAQs
+                  </summary>
+                  <p className="mt-2 text-xs leading-5 text-slate-600">
+                    Open to non-members. 70% online; 30% compulsory
+                    face-to-face.
+                  </p>
+                </details>
+              </div>
+            </article>
+          </div>
+
+          <div className="mt-12 flex flex-col justify-center gap-3 sm:flex-row sm:gap-4">
+            <Link
+              href="/contact"
+              className="rounded-full bg-embassyGold px-8 py-3 text-center text-base font-bold text-white shadow-xl shadow-black/20 transition hover:-translate-y-1 hover:bg-brightGold hover:text-royal-950 sm:py-4"
+            >
+              Plan Your Sunday Visit
+            </Link>
+            <Link
+              href="/sermons"
+              className="rounded-full border-2 border-white px-8 py-3 text-center text-base font-bold text-white transition hover:-translate-y-1 hover:bg-white hover:text-royal-950 sm:py-4"
+            >
+              Watch a Sermon
+            </Link>
+          </div>
         </div>
       </section>
 

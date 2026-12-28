@@ -9,6 +9,7 @@ import { Mail, Menu, Phone, X } from "lucide-react";
 const navLinks = [
   { label: "Home", href: "/" },
   { label: "About Us", href: "/about" },
+  { label: "Embassy Kids", href: "/embassy-kids" },
   { label: "Giving", href: "/giving" },
   { label: "Events", href: "/events" },
   { label: "Sermons", href: "/sermons" },
