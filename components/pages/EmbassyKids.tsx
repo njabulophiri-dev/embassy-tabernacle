@@ -47,17 +47,15 @@ export default function EmbassyKids() {
   return (
     <Layout>
       <main>
-        <section className="relative isolate flex min-h-[68svh] items-end overflow-hidden bg-royal-950 sm:min-h-[620px] sm:items-center">
+        <section className="bg-royal-950">
           <img
             src="/images/embassy-kids-coordinator.jpeg"
-            alt=""
-            className="absolute inset-0 h-full w-full object-cover object-center"
+            alt="Embassy Kids coordinator with two children"
+            width={1365}
+            height={768}
+            className="block h-auto w-full"
           />
-          <div
-            aria-hidden="true"
-            className="absolute inset-0 bg-gradient-to-r from-royal-950/85 via-royal-950/45 to-royal-950/10"
-          />
-          <div className="relative mx-auto w-full max-w-7xl px-4 pb-16 pt-32 sm:px-6 sm:py-28 lg:px-8">
+          <div className="mx-auto w-full max-w-7xl px-4 py-8 sm:px-6 sm:py-12 lg:px-8 lg:py-16">
             <div className="max-w-2xl">
               <p className="text-sm font-bold uppercase tracking-[0.18em] text-brightGold">
                 A place for little ambassadors
@@ -66,7 +64,7 @@ export default function EmbassyKids() {
                 <img
                   src="/images/embassy-kids/logo-nav.png"
                   alt="Embassy Kids"
-                  className="h-auto w-[280px] max-w-full object-contain sm:w-[360px]"
+                  className="block h-auto w-full max-w-[360px] object-contain"
                 />
               </h1>
               <p className="mt-5 max-w-xl text-lg leading-8 text-white/90 sm:text-xl">

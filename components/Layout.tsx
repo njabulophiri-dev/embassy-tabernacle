@@ -178,7 +178,7 @@ export default function Layout({ children }: LayoutProps) {
         </div>
       </header>
 
-      <div className={isHome ? "" : "pt-20"}>{children}</div>
+      <div className={isHome ? "" : "pt-24"}>{children}</div>
 
       <footer className="bg-royal-950 text-white">
         <div className="mx-auto grid max-w-7xl gap-10 px-4 py-14 sm:px-6 md:grid-cols-4 lg:px-8">
